@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glose settings</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Glose settings</h1>
+<h2>Anki</h2>
+<p>Keep Anki Desktop open with AnkiConnect installed.</p><details><summary>Firefox extension origin</summary><code id="origin"></code></details>
+<form id="anki">
+<label for="deck">Deck name</label><input id="deck" required>
+<label for="model">Note type</label><input id="model" required>
+<label for="front">English field</label><input id="front" required>
+<label for="back">French field</label><input id="back" required>
+<label for="apiKey">AnkiConnect API key (optional)</label><input id="apiKey" type="password">
+<button id="connect" disabled>Save and test connection</button>
+<p id="anki-status" role="status"></p>
+</form>
+<h2>Lookup source</h2>
+<form id="source-form">
+<label for="source">Dictionary or translation service</label>
+<select id="source">
+<option value="offline">FreeDict (offline)</option>
+<option value="wiktionary">Wiktionary (online dictionary)</option>
+<option value="mymemory">MyMemory (online translation)</option>
+<option value="libretranslate">LibreTranslate (self-hosted translation)</option>
+</select>
+<p>Online sources receive the selected text. Wiktionary needs no account. MyMemory has a free usage limit.</p>
+<div id="libretranslate-settings" hidden>
+<label for="libre-url">LibreTranslate server URL</label>
+<input id="libre-url" type="url" placeholder="http://localhost:5000">
+<label for="libre-key">LibreTranslate API key (optional)</label>
+<input id="libre-key" type="password">
+</div>
+<label><input id="phrase-fallback" type="checkbox" style="width:auto"> Translate unmatched phrases with MyMemory</label>
+<p>When enabled, unmatched multi-word selections are sent to MyMemory.</p>
+<button id="save-source" disabled>Save lookup source</button>
+<p id="source-status" role="status"></p>
+</form>
+<h2>Extra offline entries</h2>
+<p>Import a FreeDict French–English TEI file or a UTF-8 TSV with one French expression and English meaning per line. Each import replaces the previous import.</p>
+<form id="dictionary">
+<label for="file">Dictionary file</label>
+<input id="file" type="file" accept=".tei,.xml,.tsv" required>
+<button id="import">Import dictionary</button>
+<p id="dictionary-status" role="status"></p>
+</form>
+</main>
+<script type="module" src="settings.mjs"></script>
+</html>
+

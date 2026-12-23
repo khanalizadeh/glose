@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  accent-color: #337e68;
+}
+body { margin: 0; }
+main { max-width: 38rem; margin: auto; padding: 1.5rem; }
+h1 { margin: 0 0 .75rem; font-size: 1.75rem; }
+h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+label { display: block; font-weight: 600; margin-top: .75rem; }
+input, textarea, select {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: .5rem;
+  border: 1px solid GrayText;
+  border-radius: .35rem;
+}
+textarea { resize: vertical; }
+button {
+  background: #22624f;
+  color: white;
+  font: inherit;
+  padding: .5rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: default; }
+.secondary { background: ButtonFace; color: ButtonText; border-color: GrayText; }
+#selection { font-size: 1.15rem; overflow-wrap: anywhere; }
+[role="status"] { overflow-wrap: anywhere; }

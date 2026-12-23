@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glose</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<h1>Glose</h1>
+<p id="selection" lang="fr"></p>
+<label for="senses">Dictionary meanings</label>
+<select id="senses" disabled></select>
+<p id="lookup-status" role="status"></p>
+<form>
+<label for="english">English · Front</label>
+<textarea id="english" rows="2" maxlength="500" required></textarea>
+<label for="french">French · Back</label>
+<textarea id="french" lang="fr" rows="2" maxlength="500" required></textarea>
+<div id="context-option" hidden>
+<label><input id="include-context" type="checkbox" style="width:auto"> Include sentence on the French side</label>
+<blockquote id="context" lang="fr"></blockquote>
+</div>
+<button id="save" disabled>Add to Anki</button>
+<button type="button" class="secondary" id="settings">Settings</button>
+<p id="save-status" role="status"></p>
+</form>
+</main>
+<script type="module" src="lookup.mjs"></script>
+</html>

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Glose",
+  "version": "1.5.0",
+  "description": "Look up French selections offline and save English-to-French cards in Anki.",
+  "permissions": ["menus", "storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "scripts": ["background.js"] },
+  "action": { "default_title": "Enable Glose mode" },
+  "options_ui": { "page": "settings.html", "open_in_tab": true },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "glose@local.dictionary",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"], "optional": ["websiteContent"] }
+    }
+  }
+}
